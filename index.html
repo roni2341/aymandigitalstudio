@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #f4f7fb;
-      --surface: rgba(255, 255, 255, 0.88);
+      --surface: rgba(255, 255, 255, 0.92);
       --surface-solid: #ffffff;
       --surface-alt: #eef2f8;
       --text: #0f172a;
@@ -15,12 +15,12 @@
       --primary: #2563eb;
       --accent: #06b6d4;
       --success: #10b981;
-      --border: rgba(15, 23, 42, 0.08);
+      --border: rgba(15, 23, 42, 0.1);
       --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
     }
     [data-theme="dark"] {
       --bg: #030712;
-      --surface: rgba(17, 24, 39, 0.82);
+      --surface: rgba(17, 24, 39, 0.88);
       --surface-solid: #111827;
       --surface-alt: #1f2937;
       --text: #f8fafc;
@@ -28,7 +28,7 @@
       --primary: #3b82f6;
       --accent: #22d3ee;
       --success: #34d399;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.1);
       --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
     }
     * { box-sizing: border-box; scroll-behavior: smooth; }
@@ -38,33 +38,29 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      transition: background 0.3s ease, color 0.3s ease;
       overflow-x: hidden;
     }
-
-    /* Glass Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
       background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand {
       font-weight: 800;
-      font-size: 20px;
+      font-size: 19px;
       color: var(--text);
       text-decoration: none;
       display: flex;
@@ -72,277 +68,280 @@
       gap: 8px;
     }
     .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+      width: 10px; height: 10px; border-radius: 50%;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      box-shadow: 0 0 12px var(--accent);
     }
     .brand span { color: var(--primary); }
-    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
     .links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      transition: color 0.2s;
+      text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600;
     }
     .links a:hover { color: var(--primary); }
     .ctrl-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      transition: transform 0.15s, border-color 0.2s;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 700;
     }
-    .ctrl-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
-
-    /* Hero with Animated Canvas */
     .hero {
       position: relative;
       background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%, #020617 100%);
       color: #ffffff;
-      padding: 88px 20px 96px;
+      padding: 72px 20px 84px;
       text-align: center;
       overflow: hidden;
     }
     #networkCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.45;
-      pointer-events: none;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0.4; pointer-events: none;
     }
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 860px;
-      margin: 0 auto;
-    }
+    .hero-inner { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #bae6fd;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 16px;
     }
-    .pulse {
-      width: 8px;
-      height: 8px;
-      background: #22d3ee;
-      border-radius: 50%;
-      box-shadow: 0 0 0 rgba(34, 211, 238, 0.7);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7); }
-      70% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
-    }
-    .hero h1 {
-      margin: 0 0 16px;
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.15;
-      letter-spacing: -0.5px;
-      background: linear-gradient(to right, #ffffff, #bae6fd, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      margin: 0 auto 30px;
-      max-width: 680px;
-      color: #cbd5e1;
-      font-size: 17px;
-    }
+    .pulse { width: 8px; height: 8px; background: #22d3ee; border-radius: 50%; }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(30px, 5vw, 48px); line-height: 1.15; color: #fff; }
+    .hero p { margin: 0 auto 24px; max-width: 680px; color: #cbd5e1; font-size: 16px; }
     .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 26px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+      border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none;
     }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      color: #ffffff;
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.4);
-    }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(8px);
-    }
-
-    /* Stats Bar overlapping hero */
-    .stats-wrap {
-      max-width: 1080px;
-      margin: -42px auto 28px;
-      padding: 0 20px;
-      position: relative;
-      z-index: 10;
-    }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .stats-wrap { max-width: 1080px; margin: -36px auto 24px; padding: 0 16px; position: relative; z-index: 10; }
     .stats {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      text-align: center;
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; text-align: center;
     }
-    .stat-num {
-      font-size: 28px;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .stat-num { font-size: 26px; font-weight: 800; color: var(--primary); }
     .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
-
-    /* Main Sections */
-    main { max-width: 1120px; margin: 0 auto; padding: 12px 20px 64px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 8px 16px 64px; }
     section {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      margin-bottom: 26px;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px; margin-bottom: 22px; box-shadow: var(--shadow);
+      opacity: 1; transform: none;
     }
-    section.visible { opacity: 1; transform: translateY(0); }
-    h2 { margin: 0 0 8px; font-size: 26px; color: var(--text); letter-spacing: -0.3px; }
-    h3 { margin: 18px 0 6px; font-size: 16px; color: var(--text); }
+    h2 { margin: 0 0 8px; font-size: 24px; color: var(--text); }
+    h3 { margin: 16px 0 6px; font-size: 16px; color: var(--text); }
     p { margin: 0 0 12px; color: var(--muted); }
-
-    /* Live Server Status Widget */
-    .server-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
+    .server-grid, .grid-3, .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px;
     }
-    .server-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .server-card, .info-box {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
     }
-    .server-name { font-weight: 700; font-size: 15px; color: var(--text); }
+    .server-card { display: flex; justify-content: space-between; align-items: center; }
+    .server-name { font-weight: 700; font-size: 15px; }
     .server-sub { font-size: 12px; color: var(--muted); }
-    .ping-badge {
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--success);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    /* Filter Tabs */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .ping-badge { background: rgba(16,185,129,0.15); color: var(--success); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
     .filter-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-      transition: all 0.2s;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 700;
     }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Apps Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 16px;
-    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .app-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .app-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--primary);
-      box-shadow: 0 18px 30px -12px rgba(37, 99, 235, 0.25);
-    }
-    .app-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .app-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .app-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 44px; height: 44px; border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .app-title { font-size: 18px; font-weight: 800; color: var(--text); margin: 0; }
+    .app-title { margin: 0; font-size: 17px; font-weight: 800; }
     .app-sub { font-size: 12px; color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
-    .tag {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .tag { background: var(--surface-solid); border: 1px solid var(--border); color: var(--primary); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
     .card-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      text-decoration: none;
+      display: inline-flex; justify-content: center; padding: 10px 14px; border-radius: 10px;
+      background: var(--surface-solid); border: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none;
+    }
+    details { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { margin: 10px 0 0; font-size: 14px; }
+    .fab-wrap { position: fixed; right: 16px; bottom: 16px; z-index: 90; display: flex; flex-direction: column; gap: 10px; }
+    .fab { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 13px; text-decoration: none; }
+    .fab-wa { background: #22c55e; }
+    .fab-tg { background: #0ea5e9; }
+    a { color: var(--primary); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 22px 16px 36px; border-top: 1px solid var(--border); background: var(--surface-solid); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home"><span class="brand-dot"></span>Ayman <span>Digital Studio</span></a>
+      <div class="nav-right">
+        <div class="links">
+          <a href="#status" data-en="Status" data-bn="স্ট্যাটাস">Status</a>
+          <a href="#apps" data-en="Apps" data-bn="অ্যাপস">Apps</a>
+          <a href="#faq" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a>
+          <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+          <a href="#privacy" data-en="Privacy" data-bn="প্রাইভেসি">Privacy</a>
+        </div>
+        <button class="ctrl-btn" id="langToggle" type="button">বাংলা</button>
+        <button class="ctrl-btn" id="themeToggle" type="button">Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero" id="home">
+    <canvas id="networkCanvas"></canvas>
+    <div class="hero-inner">
+      <div class="pill"><span class="pulse"></span> <span data-en="Verified Google Play Publisher Ecosystem" data-bn="ভেরিফাইড গুগল প্লে পাবলিশার ইকোসিস্টেম">Verified Google Play Publisher Ecosystem</span></div>
+      <h1>Ayman Digital Studio</h1>
+      <p data-en="Next-generation Android VPN &amp; digital utility ecosystem engineered for encrypted connectivity, low-latency routing, and transparent Google AdMob-supported access." data-bn="এনক্রিপ্টেড কানেক্টিভিটি, লো-ল্যাটেন্সি রাউটিং এবং স্বচ্ছ গুগল অ্যাডমব সাপোর্টেড অভিজ্ঞতার জন্য তৈরি আধুনিক অ্যান্ড্রয়েড ভিপিএন ও ডিজিটাল ইউটিলিটি ইকোসিস্টেম।">
+        Next-generation Android VPN &amp; digital utility ecosystem engineered for encrypted connectivity, low-latency routing, and transparent Google AdMob-supported access.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="#apps" data-en="Explore Our Apps" data-bn="আমাদের অ্যাপস দেখুন">Explore Our Apps</a>
+        <a class="btn btn-outline" href="#contact" data-en="Contact Publisher" data-bn="যোগাযোগ করুন">Contact Publisher</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-wrap">
+    <div class="stats">
+      <div><div class="stat-num">50K+</div><div class="stat-label" data-en="App Downloads" data-bn="অ্যাপ ডাউনলোড">App Downloads</div></div>
+      <div><div class="stat-num">10K+</div><div class="stat-label" data-en="Community Followers" data-bn="কমিউনিটি ফলোয়ার">Community Followers</div></div>
+      <div><div class="stat-num">99.9%</div><div class="stat-label" data-en="Target Uptime" data-bn="টার্গেট আপটাইম">Target Uptime</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-label" data-en="Global Routing" data-bn="গ্লোবাল রাউটিং">Global Routing</div></div>
+    </div>
+  </div>
+
+  <main>
+    <section id="status">
+      <h2 data-en="Global Server Nodes" data-bn="গ্লোবাল সার্ভার নোডস">Global Server Nodes</h2>
+      <p data-en="Live operational status indicator for our core connectivity regions." data-bn="আমাদের মূল কানেক্টিভিটি রিজিয়নগুলোর বর্তমান স্ট্যাটাস নির্দেশক।">Live operational status indicator for our core connectivity regions.</p>
+      <div class="server-grid">
+        <div class="server-card"><div><div class="server-name">Singapore SG-1</div><div class="server-sub">V2Ray / UDP</div></div><span class="ping-badge" data-ping="38">38 ms</span></div>
+        <div class="server-card"><div><div class="server-name">Saudi Arabia KSA-1</div><div class="server-sub">SSH / SSL</div></div><span class="ping-badge" data-ping="44">44 ms</span></div>
+        <div class="server-card"><div><div class="server-name">Germany EU-1</div><div class="server-sub">OpenVPN</div></div><span class="ping-badge" data-ping="82">82 ms</span></div>
+        <div class="server-card"><div><div class="server-name">UAE DXB-1</div><div class="server-sub">DNS / SNI</div></div><span class="ping-badge" data-ping="51">51 ms</span></div>
+      </div>
+    </section>
+
+    <section id="apps">
+      <h2 data-en="Application Portfolio" data-bn="আমাদের অ্যাপ পোর্টফোলিও">Application Portfolio</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Apps</button>
+        <button class="filter-btn" data-filter="v2ray">V2Ray / UDP</button>
+        <button class="filter-btn" data-filter="lite">Lite / SSH</button>
+      </div>
+      <div class="grid-3" id="appsGrid">
+        <div class="app-card" data-cat="v2ray">
+          <div>
+            <div class="app-head"><div class="app-icon">BD+</div><div><h3 class="app-title">BD Tunnel Plus</h3><div class="app-sub">50K+ Downloads</div></div></div>
+            <p>High-performance mobile tunneling app supporting multi-protocol profiles and ad-supported access.</p>
+            <div class="tags"><span class="tag">V2Ray</span><span class="tag">UDP</span><span class="tag">OpenVPN</span></div>
+          </div>
+          <a class="card-link" href="https://play.google.com/store/apps/details?id=com.rr.bdtunnelplus" target="_blank" rel="noopener">Get on Google Play &rarr;</a>
+        </div>
+        <div class="app-card" data-cat="lite">
+          <div>
+            <div class="app-head"><div class="app-icon">BDL</div><div><h3 class="app-title">BD Tunnel Lite</h3><div class="app-sub">Lightweight</div></div></div>
+            <p>Streamlined edition optimized for low RAM usage, quick handshakes, and everyday stability.</p>
+            <div class="tags"><span class="tag">Lite</span><span class="tag">SSH</span><span class="tag">SSL</span></div>
+          </div>
+          <a class="card-link" href="https://play.google.com/store/apps/details?id=com.bdteam.bdtunnellite" target="_blank" rel="noopener">Get on Google Play &rarr;</a>
+        </div>
+        <div class="app-card" data-cat="v2ray">
+          <div>
+            <div class="app-head"><div class="app-icon">BB</div><div><h3 class="app-title">B-BARIA Tunnel VPN</h3><div class="app-sub">Regional Utility</div></div></div>
+            <p>Simple, reliable VPN utility designed for smooth configuration and responsive user support.</p>
+            <div class="tags"><span class="tag">VPN</span><span class="tag">OpenVPN</span><span class="tag">DNS</span></div>
+          </div>
+          <a class="card-link" href="#contact">Request Support &rarr;</a>
+        </div>
+        <div class="app-card" data-cat="lite">
+          <div>
+            <div class="app-head"><div class="app-icon">RJL</div><div><h3 class="app-title">RJ Tunnel Lite</h3><div class="app-sub">Compact</div></div></div>
+            <p>Compact tunneling client built for expatriate and mobile networks with custom SNI support.</p>
+            <div class="tags"><span class="tag">SNI</span><span class="tag">SSH</span><span class="tag">Lite</span></div>
+          </div>
+          <a class="card-link" href="#contact">Learn More &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 data-en="Frequently Asked Questions" data-bn="সাধারণ প্রশ্নোত্তর (FAQ)">Frequently Asked Questions</h2>
+      <details><summary>How do your VPN apps protect user privacy?</summary><p>Our apps route traffic through encrypted tunnels and do not intentionally log or sell browsing history or personal messages for advertising profiles.</p></details>
+      <details><summary>Why do the apps display ads?</summary><p>Advertising via Google AdMob and compatible mediation networks helps fund server infrastructure and keep free access tiers running.</p></details>
+      <details><summary>How can I reach official support?</summary><p>Email support@aymandigitalstudio.com or call +8801905729509 for publisher inquiries and technical help.</p></details>
+    </section>
+
+    <section id="contact">
+      <h2 data-en="Publisher &amp; Verification Details" data-bn="পাবলিশার ও ভেরিফিকেশন তথ্য">Publisher &amp; Verification Details</h2>
+      <div class="info-grid">
+        <div class="info-box"><strong>Business Name</strong><br />Ayman Digital Studio</div>
+        <div class="info-box"><strong>Proprietor</strong><br />Md Obadullah Rani</div>
+        <div class="info-box"><strong>Location</strong><br />Nabinagar, Brahmanbaria, Bangladesh</div>
+        <div class="info-box"><strong>Email</strong><br /><a href="mailto:support@aymandigitalstudio.com">support@aymandigitalstudio.com</a></div>
+        <div class="info-box"><strong>Phone</strong><br />+8801905729509</div>
+        <div class="info-box"><strong>Domain</strong><br /><a href="https://bibariacompany.shop/">bibariacompany.shop</a></div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p><strong>Effective Date:</strong> December 20, 2026</p>
+      <p>This Privacy Policy explains how <strong>Ayman Digital Studio</strong> handles information across <a href="https://bibariacompany.shop/">bibariacompany.shop</a> and our mobile VPN applications.</p>
+      <h3>1. VPN Service &amp; Network Data</h3>
+      <p>Our VPN applications establish encrypted connections between the user's device and selected servers. We do not intentionally log, sell, or monitor browsing history, DNS queries, or personal messages for advertising profiles. Minimal technical states (such as connection status or error diagnostics) may be processed temporarily to keep the service running.</p>
+      <h3>2. Advertising (Google AdMob &amp; Mediation)</h3>
+      <p>Our apps may display ads via <strong>Google AdMob</strong> and compatible ad mediation partners. These networks may process device identifiers (such as Advertising ID), approximate region, and diagnostic or interaction data according to their own privacy policies and user consent settings.</p>
+      <h3>3. Permissions &amp; Security</h3>
+      <p>Core VPN features rely on Android's VPN service API and user-selected server, DNS, or SNI settings without accessing unrelated personal files or contacts. Reasonable safeguards are used for support communications.</p>
+      <h3>4. Children's Privacy</h3>
+      <p>Our services are not directed to children under 13, and we do not knowingly collect personal data from children.</p>
+      <h3>5. Contact</h3>
+      <p>For privacy inquiries, email <a href="mailto:support@aymandigitalstudio.com">support@aymandigitalstudio.com</a> or call +8801905729509.</p>
+    </section>
+  </main>
+
+  <div class="fab-wrap">
+    <a class="fab fab-wa" href="https://wa.me/8801905729509" target="_blank" rel="noopener">WA</a>
+    <a class="fab fab-tg" href="#contact">TG</a>
+  </div>
+
+  <footer>&copy; 2026 Ayman Digital Studio &bull; Proprietor: Md Obadullah Rani &bull; Nabinagar, Brahmanbaria, Bangladesh.</footer>
+
+  <script>
+    const themeBtn = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    themeBtn.addEventListener("click", () => {
+      const dark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", dark ? "light" : "dark");
+      themeBtn.textContent = dark ? "Dark" : "Light";
+    });
+    const langBtn = document.getElementById("langToggle");
+    let isBn = false;
+    langBtn.addEventListener("click", () => {
+      isBn = !isBn;
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = isBn ? el.getAttribute("data-bn") : el.getAttribute("data-en");
+      });
+      langBtn.textContent = isBn ? "EN" : "বাংলা";
+    });
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.getAttribute("data-filter");
+        document.querySelectorAll("#appsGrid .app-card").forEach(card => {
+          card.style.display = (f === "all" || card.getAttribute("data-cat") === f) ? "flex" : "none";
+        });
+      });
+    });
+    setInterval(() => {
+      document.querySelectorAll("[data-ping]").forEach(el => {
+        const base = parseInt(el.getAttribute("data-ping"), text-decoration: none;
       transition: background 0.2s, color 0.2s;
     }
     .card-link:hover { background: var(--primary); color: #fff; }
