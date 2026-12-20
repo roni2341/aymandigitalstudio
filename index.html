@@ -6,252 +6,135 @@
   <title>Ayman Digital Studio</title>
   <style>
     :root {
-      --bg: radial-gradient(circle at 15% 15%, #172554 0%, #0b1120 45%, #030712 100%);
-      --surface: rgba(15, 23, 42, 0.85);
-      --surface-solid: #0f172a;
-      --card-bg: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.96));
+      --bg: #070d19;
+      --surface: rgba(15, 23, 42, 0.92);
+      --card: linear-gradient(155deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
       --text: #f8fafc;
       --muted: #cbd5e1;
       --primary: #38bdf8;
+      --primary-2: #2563eb;
       --border: rgba(56, 189, 248, 0.25);
-      --shadow-3d: 0 20px 35px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
     [data-theme="light"] {
-      --bg: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 55%, #dbeafe 100%);
-      --surface: rgba(255, 255, 255, 0.9);
-      --surface-solid: #ffffff;
-      --card-bg: linear-gradient(145deg, #ffffff, #f1f5f9);
+      --bg: #eef4fb;
+      --surface: rgba(255, 255, 255, 0.94);
+      --card: linear-gradient(155deg, #ffffff, #e0f2fe);
       --text: #0f172a;
       --muted: #475569;
       --primary: #2563eb;
+      --primary-2: #0284c7;
       --border: rgba(37, 99, 235, 0.2);
-      --shadow-3d: 0 18px 32px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow: 0 16px 30px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 #ffffff;
     }
     * { box-sizing: border-box; scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at 20% 10%, #1d4ed8 0%, var(--bg) 48%, #020617 100%);
       background-attachment: fixed;
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
+    }
+    [data-theme="light"] body {
+      background: linear-gradient(135deg, #dbeafe 0%, var(--bg) 60%, #e0f2fe 100%);
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 60;
+      background: var(--surface); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 19px;
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 18px; }
+    .logo-box {
+      width: 42px; height: 42px; border-radius: 50%; overflow: hidden;
+      border: 2px solid var(--primary); background: #0f172a;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      color: #38bdf8; font-weight: 900; font-size: 13px;
     }
-    .logo-wrap {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--primary);
-      background: #020617;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .logo-fallback { font-size: 13px; font-weight: 900; color: #38bdf8; display: none; }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .nav-link, .btn-pill {
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      color: var(--text);
-      cursor: pointer;
+    .pill {
+      text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 13px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
     }
-    .btn-privacy { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; border: none; }
-    .btn-lang { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border: none; }
+    .pill-primary { background: linear-gradient(135deg, var(--primary-2), var(--primary)); color: #fff; border: none; }
+    .pill-lang { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border: none; }
 
-    main { max-width: 1140px; margin: 0 auto; padding: 24px 16px 76px; }
-    .banner-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow-3d);
-      margin-bottom: 26px;
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 72px; }
+    .box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: var(--shadow); margin-bottom: 22px; overflow: hidden;
     }
-    .banner-media {
-      position: relative;
-      width: 100%;
-      min-height: 210px;
-      max-height: 360px;
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+    .banner-wrap {
+      width: 100%; min-height: 190px; max-height: 350px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8 55%, #06b6d4);
+      display: flex; align-items: center; justify-content: center; position: relative;
     }
-    .banner-media img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      display: block;
+    .banner-wrap img { width: 100%; max-height: 350px; object-fit: cover; display: block; }
+    .banner-fallback { padding: 28px; text-align: center; color: #fff; display: none; }
+    .banner-fallback strong { display: block; font-size: 24px; margin-bottom: 6px; }
+    .hero-body {
+      padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .banner-placeholder {
-      padding: 28px;
-      text-align: center;
-      color: #e0f2fe;
-      display: none;
-    }
-    .banner-placeholder strong { display: block; font-size: 26px; margin-bottom: 6px; }
-    .hero-bar {
-      padding: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .hero-bar h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 32px); }
-    .hero-bar p { margin: 0; color: var(--muted); font-size: 14px; }
+    .hero-body h1 { margin: 0 0 4px; font-size: clamp(24px, 4vw, 32px); }
+    .hero-body p { margin: 0; color: var(--muted); font-size: 14px; }
     .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .social-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 18px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 14px;
-      color: #fff;
+      text-decoration: none; color: #fff; font-weight: 800; font-size: 14px;
+      padding: 11px 18px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
     }
-    .wa-btn { background: linear-gradient(135deg, #22c55e, #15803d); }
-    .tg-btn { background: linear-gradient(135deg, #38bdf8, #0369a1); }
+    .wa { background: linear-gradient(135deg, #22c55e, #15803d); }
+    .tg { background: linear-gradient(135deg, #38bdf8, #0369a1); }
 
-    .section-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-3d);
-    }
-    .section-card h2 { margin: 0 0 18px; font-size: 23px; }
-    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .section { padding: 24px; }
+    .section h2 { margin: 0 0 16px; font-size: 22px; }
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .app-card {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      background: rgba(2, 6, 23, 0.45); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .app-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
-    .app-desc { margin: 0; color: var(--muted); font-size: 14px; }
-    .app-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+    [data-theme="light"] .app-card { background: #ffffff; }
+    .app-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+    .app-card h3 { margin: 0 0 6px; font-size: 19px; }
+    .app-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .app-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 12px; border-top: 1px solid var(--border);
     }
-    .downloads { font-size: 13px; font-weight: 800; color: var(--primary); }
-    .store-btn {
-      text-decoration: none;
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 10px 16px;
-      border-radius: 12px;
-      white-space: nowrap;
+    .dl { font-size: 13px; font-weight: 800; color: var(--primary); }
+    .get-btn {
+      text-decoration: none; color: #fff; font-weight: 800; font-size: 13px;
+      padding: 9px 15px; border-radius: 11px; white-space: nowrap;
+      background: linear-gradient(135deg, var(--primary-2), var(--primary));
     }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .info-box {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 14px;
-    }
-    .info-box a { color: var(--primary); text-decoration: none; font-weight: 700; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .info-item { background: rgba(2, 6, 23, 0.4); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 14px; }
+    [data-theme="light"] .info-item { background: #ffffff; }
+    .info-item a { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--surface-solid);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      max-width: 740px;
-      width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 26px;
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #0f172a; color: #f8fafc; border: 1px solid var(--border);
+      border-radius: 20px; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px;
     }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }
-    .modal-head h2 { margin: 0; font-size: 20px; }
-    .close-btn {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 22px 16px 36px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
+    [data-theme="light"] .modal-box { background: #ffffff; color: #0f172a; }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
+    .modal-top h2 { margin: 0; font-size: 20px; }
+    .close-btn { background: var(--primary-2); color: #fff; border: none; border-radius: 10px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
+
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 22px 16px 36px; border-top: 1px solid var(--border); background: var(--surface); }
     footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
   </style>
 </head>
@@ -259,38 +142,248 @@
   <header>
     <nav class="nav">
       <a class="brand" href="#home">
-        <span class="logo-wrap">
-          <img id="siteLogo" src="assets/logo.png" alt="Ayman Digital Studio Logo" />
-          <span class="logo-fallback" id="logoFallback">ADS</span>
+        <span class="logo-box" id="logoBox">
+          <img id="logoImg" src="assets/logo.png" alt="Logo" />
+          <span id="logoTxt" style="display:none;">ADS</span>
         </span>
-        <span data-en="Ayman Digital Studio" data-bn="আয়মান ডিজিটাল স্টুডিও">Ayman Digital Studio</span>
+        <span data-i18n="brand">Ayman Digital Studio</span>
       </a>
       <div class="nav-actions">
-        <a class="nav-link" href="#apps" data-en="Apps" data-bn="অ্যাপস">Apps</a>
-        <a class="nav-link" href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
-        <button class="btn-pill btn-privacy" id="openPrivacy" type="button" data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</button>
-        <button class="btn-pill btn-lang" id="langToggle" type="button">বাংলা</button>
-        <button class="btn-pill" id="themeToggle" type="button">Light</button>
+        <a class="pill" href="#apps" data-i18n="navApps">Apps</a>
+        <a class="pill" href="#contact" data-i18n="navContact">Contact</a>
+        <button class="pill pill-primary" id="openPrivacy" type="button" data-i18n="privacyBtn">Privacy Policy</button>
+        <button class="pill pill-lang" id="langBtn" type="button">বাংলা</button>
+        <button class="pill" id="themeBtn" type="button">Light</button>
       </div>
     </nav>
   </header>
 
   <main id="home">
-    <section class="banner-box">
-      <div class="banner-media">
-        <img id="siteBanner" src="assets/banner.png" alt="Ayman Digital Studio Banner" />
-        <div class="banner-placeholder" id="bannerFallback">
-          <strong data-en="Ayman Digital Studio" data-bn="আয়মান ডিজিটাল স্টুডিও">Ayman Digital Studio</strong>
-          <span data-en="Upload assets/banner.png to your GitHub repo to display your custom banner." data-bn="আপনার কাস্টম ব্যানার দেখাতে GitHub রিপোজিটরিতে assets/banner.png আপলোড করুন।">Upload assets/banner.png to your GitHub repo to display your custom banner.</span>
+    <section class="box">
+      <div class="banner-wrap">
+        <img id="bannerImg" src="assets/banner.png" alt="Banner" />
+        <div class="banner-fallback" id="bannerFallback">
+          <strong data-i18n="brand">Ayman Digital Studio</strong>
+          <span data-i18n="bannerHint">Upload assets/banner.png to GitHub to show banner</span>
         </div>
       </div>
-      <div class="hero-bar">
+      <div class="hero-body">
         <div>
-          <h1 data-en="Ayman Digital Studio" data-bn="আয়মান ডিজিটাল স্টুডিও">Ayman Digital Studio</h1>
-          <p data-en="Mobile VPN &amp; Digital Utility Publisher • Nabinagar, Brahmanbaria, Bangladesh" data-bn="মোবাইল ভিপিএন ও ডিজিটাল ইউটিলিটি পাবলিশার • নবীনগর, ব্রাহ্মণবাড়িয়া, বাংলাদেশ">Mobile VPN &amp; Digital Utility Publisher • Nabinagar, Brahmanbaria, Bangladesh</p>
+          <h1 data-i18n="brand">Ayman Digital Studio</h1>
+          <p data-i18n="tagline">Mobile VPN &amp; Digital Utility Publisher • Nabinagar, Brahmanbaria, Bangladesh</p>
         </div>
         <div class="social-row">
-          <a class="social-btn wa-btn" href="https://whatsapp.com/channel/0029VbC9NhvCHDypKdih5g3A" target="_blank" rel="noopener" data-en="WhatsApp Channel" data-bn="হোয়াটসঅ্যাপ চ্যানেল">WhatsApp Channel</a>
+          <a class="social-btn wa" href="https://whatsapp.com/channel/0029VbC9NhvCHDypKdih5g3A" target="_blank" rel="noopener" data-i18n="wa">WhatsApp Channel</a>
+          <a class="social-btn tg" href="https://t.me/bbtunnelpro" target="_blank" rel="noopener" data-i18n="tg">Telegram Channel</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="box section" id="apps">
+      <h2 data-i18n="appsTitle">Our Applications</h2>
+      <div class="apps-grid">
+        <div class="app-card">
+          <div>
+            <h3 data-i18n="app1Title">BD Tunnel Plus</h3>
+            <p data-i18n="app1Desc">High-performance Android tunneling app with multi-protocol support and ad-supported access.</p>
+          </div>
+          <div class="app-foot">
+            <span class="dl" data-i18n="dl100">100K+ Downloads</span>
+            <a class="get-btn" href="https://play.google.com/store/apps/details?id=com.rr.bdtunnelplus" target="_blank" rel="noopener" data-i18n="getLink">Get Link</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <h3 data-i18n="app2Title">BD Tunnel Max</h3>
+            <p data-i18n="app2Desc">Enhanced mobile connectivity edition built for flexible routing and reliable performance.</p>
+          </div>
+          <div class="app-foot">
+            <span class="dl" data-i18n="dl50">50K+ Downloads</span>
+            <a class="get-btn" href="https://play.google.com/store/apps/details?id=com.rj.rajtunnelvpn" target="_blank" rel="noopener" data-i18n="getLink">Get Link</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <h3 data-i18n="app3Title">BD Tunnel Lite</h3>
+            <p data-i18n="app3Desc">Lightweight Android edition designed for low resource usage and everyday stability.</p>
+          </div>
+          <div class="app-foot">
+            <span class="dl" data-i18n="dl10">10K+ Downloads</span>
+            <a class="get-btn" href="https://play.google.com/store/apps/details?id=com.bdteam.bdtunnellite" target="_blank" rel="noopener" data-i18n="getLink">Get Link</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="box section" id="contact">
+      <h2 data-i18n="contactTitle">Publisher &amp; Contact Information</h2>
+      <div class="info-grid">
+        <div class="info-item"><strong data-i18n="lblBiz">Business Name</strong><br /><span data-i18n="brand">Ayman Digital Studio</span></div>
+        <div class="info-item"><strong data-i18n="lblOwner">Proprietor</strong><br /><span data-i18n="owner">Md Obadullah Rani</span></div>
+        <div class="info-item"><strong data-i18n="lblLoc">Location</strong><br /><span data-i18n="loc">Nabinagar, Brahmanbaria, Bangladesh</span></div>
+        <div class="info-item"><strong data-i18n="lblEmail">Email</strong><br /><a href="mailto:support@aymandigitalstudio.com">support@aymandigitalstudio.com</a></div>
+        <div class="info-item"><strong data-i18n="lblPhone">Phone</strong><br />+8801905729509</div>
+        <div class="info-item"><strong data-i18n="lblWeb">Website</strong><br /><a href="https://bbariacompany.shop/">bbariacompany.shop</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="privacyModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <h2 data-i18n="privacyBtn">Privacy Policy</h2>
+        <button class="close-btn" id="closePrivacy" type="button" data-i18n="closeBtn">Close</button>
+      </div>
+      <p><strong data-i18n="effLbl">Effective Date:</strong> <span data-i18n="effDate">December 20, 2026</span></p>
+      <p data-i18n="pIntro">This Privacy Policy explains how Ayman Digital Studio handles information across our website and mobile VPN apps.</p>
+      <h3 data-i18n="p1Title">1. VPN Service &amp; Network Data</h3>
+      <p data-i18n="p1Body">Our VPN apps establish encrypted connections without intentionally logging, selling, or monitoring browsing history or personal messages.</p>
+      <h3 data-i18n="p2Title">2. Advertising (Google AdMob)</h3>
+      <p data-i18n="p2Body">Our apps may display ads via Google AdMob and mediation partners according to their privacy policies and user consent.</p>
+      <h3 data-i18n="p3Title">3. Contact</h3>
+      <p data-i18n="p3Body">Email support@aymandigitalstudio.com or call +8801905729509.</p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 <span data-i18n="brand">Ayman Digital Studio</span> &bull;
+    <a href="#privacy" id="footerPrivacy" data-i18n="privacyBtn">Privacy Policy</a>
+  </footer>
+
+  <script>
+    const DICT = {
+      en: {
+        brand: "Ayman Digital Studio",
+        navApps: "Apps",
+        navContact: "Contact",
+        privacyBtn: "Privacy Policy",
+        closeBtn: "Close",
+        bannerHint: "Upload assets/banner.png to GitHub to show banner",
+        tagline: "Mobile VPN & Digital Utility Publisher • Nabinagar, Brahmanbaria, Bangladesh",
+        wa: "WhatsApp Channel",
+        tg: "Telegram Channel",
+        appsTitle: "Our Applications",
+        app1Title: "BD Tunnel Plus",
+        app1Desc: "High-performance Android tunneling app with multi-protocol support and ad-supported access.",
+        app2Title: "BD Tunnel Max",
+        app2Desc: "Enhanced mobile connectivity edition built for flexible routing and reliable performance.",
+        app3Title: "BD Tunnel Lite",
+        app3Desc: "Lightweight Android edition designed for low resource usage and everyday stability.",
+        dl100: "100K+ Downloads",
+        dl50: "50K+ Downloads",
+        dl10: "10K+ Downloads",
+        getLink: "Get Link",
+        contactTitle: "Publisher & Contact Information",
+        lblBiz: "Business Name",
+        lblOwner: "Proprietor",
+        owner: "Md Obadullah Rani",
+        lblLoc: "Location",
+        loc: "Nabinagar, Brahmanbaria, Bangladesh",
+        lblEmail: "Email",
+        lblPhone: "Phone",
+        lblWeb: "Website",
+        effLbl: "Effective Date:",
+        effDate: "December 20, 2026",
+        pIntro: "This Privacy Policy explains how Ayman Digital Studio handles information across our website and mobile VPN apps.",
+        p1Title: "1. VPN Service & Network Data",
+        p1Body: "Our VPN apps establish encrypted connections without intentionally logging, selling, or monitoring browsing history or personal messages.",
+        p2Title: "2. Advertising (Google AdMob)",
+        p2Body: "Our apps may display ads via Google AdMob and mediation partners according to their privacy policies and user consent.",
+        p3Title: "3. Contact",
+        p3Body: "Email support@aymandigitalstudio.com or call +8801905729509."
+      },
+      bn: {
+        brand: "আয়মান ডিজিটাল স্টুডিও",
+        navApps: "অ্যাপস",
+        navContact: "যোগাযোগ",
+        privacyBtn: "প্রাইভেসি পলিসি",
+        closeBtn: "বন্ধ করুন",
+        bannerHint: "ব্যানার দেখাতে GitHub-এ assets/banner.png আপলোড করুন",
+        tagline: "মোবাইল ভিপিএন ও ডিজিটাল ইউটিলিটি পাবলিশার • নবীনগর, ব্রাহ্মণবাড়িয়া, বাংলাদেশ",
+        wa: "হোয়াটসঅ্যাপ চ্যানেল",
+        tg: "টেলিগ্রাম চ্যানেল",
+        appsTitle: "আমাদের অ্যাপস",
+        app1Title: "বিডি টানেল প্লাস",
+        app1Desc: "মাল্টি-প্রোটোকল সাপোর্ট ও অ্যাড-সাপোর্টেড অ্যাক্সেসসহ দ্রুতগতির অ্যান্ড্রয়েড টানেলিং অ্যাপ।",
+        app2Title: "বিডি টানেল ম্যাক্স",
+        app2Desc: "স্থিতিশীল রাউটিং ও নির্ভরযোগ্য পারফরম্যান্সের জন্য তৈরি উন্নত মোবাইল কানেক্টিভিটি অ্যাপ।",
+        app3Title: "বিডি টানেল লাইট",
+        app3Desc: "কম রিসোর্স ব্যবহার ও দৈনন্দিন স্থিতিশীলতার জন্য তৈরি হালকা অ্যান্ড্রয়েড সংস্করণ।",
+        dl100: "১০০K+ ডাউনলোড",
+        dl50: "৫০K+ ডাউনলোড",
+        dl10: "১০K+ ডাউনলোড",
+        getLink: "অ্যাপ ওপেন করুন",
+        contactTitle: "পাবলিশার ও যোগাযোগের তথ্য",
+        lblBiz: "প্রতিষ্ঠানের নাম",
+        lblOwner: "মালিকের নাম",
+        owner: "মোঃ ওবায়দুল্লাহ রানি",
+        lblLoc: "ঠিকানা",
+        loc: "নবীনগর, ব্রাহ্মণবাড়িয়া, বাংলাদেশ",
+        lblEmail: "ইমেইল",
+        lblPhone: "ফোন",
+        lblWeb: "ওয়েবসাইট",
+        effLbl: "কার্যকর তারিখ:",
+        effDate: "২০ ডিসেম্বর, ২০২৬",
+        pIntro: "এই গোপনীয়তা নীতিমালা ব্যাখ্যা করে যে আয়মান ডিজিটাল স্টুডিও আমাদের ওয়েবসাইট ও মোবাইল ভিপিএন অ্যাপগুলোতে তথ্য কীভাবে পরিচালনা করে।",
+        p1Title: "১. ভিপিএন সার্ভিস ও নেটওয়ার্ক ডেটা",
+        p1Body: "আমাদের ভিপিএন অ্যাপগুলো ব্রাউজিং হিস্ট্রি বা ব্যক্তিগত মেসেজ সংরক্ষণ বা বিক্রি না করে এনক্রিপ্টেড কানেকশন তৈরি করে।",
+        p2Title: "২. বিজ্ঞাপন (Google AdMob)",
+        p2Body: "ব্যবহারকারীর সম্মতি ও নীতিমালা অনুযায়ী Google AdMob ও সহযোগী নেটওয়ার্কের বিজ্ঞাপন দেখানো হতে পারে।",
+        p3Title: "৩. যোগাযোগ",
+        p3Body: "support@aymandigitalstudio.com ইমেইলে অথবা +8801905729509 নম্বরে যোগাযোগ করুন।"
+      }
+    };
+
+    const root = document.documentElement;
+    const langBtn = document.getElementById("langBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    let lang = "en";
+
+    function syncLabels() {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      langBtn.textContent = lang === "en" ? "বাংলা" : "English";
+      themeBtn.textContent = lang === "en" ? (isDark ? "Light" : "Dark") : (isDark ? "লাইট" : "ডার্ক");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (DICT[lang][key]) el.textContent = DICT[lang][key];
+      });
+      root.setAttribute("lang", lang);
+    }
+
+    langBtn.addEventListener("click", () => {
+      lang = lang === "en" ? "bn" : "en";
+      syncLabels();
+    });
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      syncLabels();
+    });
+
+    const logoImg = document.getElementById("logoImg");
+    const logoTxt = document.getElementById("logoTxt");
+    logoImg.addEventListener("error", () => { logoImg.style.display = "none"; logoTxt.style.display = "inline"; });
+
+    const bannerImg = document.getElementById("bannerImg");
+    const bannerFallback = document.getElementById("bannerFallback");
+    bannerImg.addEventListener("error", () => { bannerImg.style.display = "none"; bannerFallback.style.display = "block"; });
+
+    const modal = document.getElementById("privacyModal");
+    const openPrivacy = (e) => { if (e) e.preventDefault(); modal.classList.add("open"); };
+    const closePrivacy = () => modal.classList.remove("open");
+    document.getElementById("openPrivacy").addEventListener("click", openPrivacy);
+    document.getElementById("footerPrivacy").addEventListener("click", openPrivacy);
+    document.getElementById("closePrivacy").addEventListener("click", closePrivacy);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closePrivacy(); });
+
+    syncLabels();
+  </script>
+</body>
+</html>
+nk" rel="noopener" data-en="WhatsApp Channel" data-bn="হোয়াটসঅ্যাপ চ্যানেল">WhatsApp Channel</a>
           <a class="social-btn tg-btn" href="https://t.me/bbtunnelpro" target="_blank" rel="noopener" data-en="Telegram Channel" data-bn="টেলিগ্রাম চ্যানেল">Telegram Channel</a>
         </div>
       </div>
