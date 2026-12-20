@@ -7,31 +7,25 @@
   <style>
     :root {
       --bg: radial-gradient(circle at 15% 15%, #172554 0%, #0b1120 45%, #030712 100%);
-      --surface: rgba(15, 23, 42, 0.78);
+      --surface: rgba(15, 23, 42, 0.85);
       --surface-solid: #0f172a;
-      --card-bg: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.94));
+      --card-bg: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.96));
       --text: #f8fafc;
       --muted: #cbd5e1;
       --primary: #38bdf8;
-      --primary-2: #2563eb;
-      --accent: #22d3ee;
-      --border: rgba(56, 189, 248, 0.22);
+      --border: rgba(56, 189, 248, 0.25);
       --shadow-3d: 0 20px 35px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --glow: 0 0 25px rgba(56, 189, 248, 0.28);
     }
     [data-theme="light"] {
       --bg: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 55%, #dbeafe 100%);
-      --surface: rgba(255, 255, 255, 0.86);
+      --surface: rgba(255, 255, 255, 0.9);
       --surface-solid: #ffffff;
       --card-bg: linear-gradient(145deg, #ffffff, #f1f5f9);
       --text: #0f172a;
       --muted: #475569;
       --primary: #2563eb;
-      --primary-2: #0284c7;
-      --accent: #0ea5e9;
-      --border: rgba(37, 99, 235, 0.18);
+      --border: rgba(37, 99, 235, 0.2);
       --shadow-3d: 0 18px 32px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --glow: 0 10px 25px rgba(37, 99, 235, 0.18);
     }
     * { box-sizing: border-box; scroll-behavior: smooth; }
     body {
@@ -42,19 +36,14 @@
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.65;
-      transition: background 0.3s ease, color 0.3s ease;
     }
-
-    /* 3D Glass Header */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
       background: var(--surface);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
     .nav {
       max-width: 1140px;
@@ -74,22 +63,22 @@
       color: var(--text);
       font-weight: 800;
       font-size: 19px;
-      letter-spacing: -0.2px;
     }
-    .brand img {
-      width: 42px;
-      height: 42px;
+    .logo-wrap {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      object-fit: cover;
+      overflow: hidden;
       border: 2px solid var(--primary);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
-    }
-    .nav-actions {
+      background: #020617;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      flex-shrink: 0;
     }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .logo-fallback { font-size: 13px; font-weight: 900; color: #38bdf8; display: none; }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .nav-link, .btn-pill {
       text-decoration: none;
       font-size: 13px;
@@ -100,32 +89,11 @@
       background: var(--card-bg);
       color: var(--text);
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .nav-link:hover, .btn-pill:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--glow);
-    }
-    .btn-privacy {
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-    .btn-lang {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
+    .btn-privacy { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; border: none; }
+    .btn-lang { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border: none; }
 
-    main {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 24px 16px 76px;
-      perspective: 1200px;
-    }
-
-    /* 3D Banner Card */
+    main { max-width: 1140px; margin: 0 auto; padding: 24px 16px 76px; }
     .banner-box {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -133,15 +101,31 @@
       overflow: hidden;
       box-shadow: var(--shadow-3d);
       margin-bottom: 26px;
-      transform: translateZ(0);
     }
-    .banner-box img {
-      display: block;
+    .banner-media {
+      position: relative;
+      width: 100%;
+      min-height: 210px;
+      max-height: 360px;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .banner-media img {
       width: 100%;
       max-height: 360px;
       object-fit: cover;
-      border-bottom: 1px solid var(--border);
+      display: block;
     }
+    .banner-placeholder {
+      padding: 28px;
+      text-align: center;
+      color: #e0f2fe;
+      display: none;
+    }
+    .banner-placeholder strong { display: block; font-size: 26px; margin-bottom: 6px; }
     .hero-bar {
       padding: 24px;
       display: flex;
@@ -150,40 +134,23 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .hero-bar h1 {
-      margin: 0 0 6px;
-      font-size: clamp(24px, 4vw, 32px);
-      background: linear-gradient(to right, #38bdf8, #a5f3fc, #60a5fa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    [data-theme="light"] .hero-bar h1 {
-      background: linear-gradient(to right, #1d4ed8, #0284c7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .hero-bar h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 32px); }
     .hero-bar p { margin: 0; color: var(--muted); font-size: 14px; }
     .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .social-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       padding: 11px 18px;
       border-radius: 14px;
       text-decoration: none;
       font-weight: 800;
       font-size: 14px;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      color: #fff;
     }
-    .social-btn:hover { transform: translateY(-3px) scale(1.02); }
     .wa-btn { background: linear-gradient(135deg, #22c55e, #15803d); }
     .tg-btn { background: linear-gradient(135deg, #38bdf8, #0369a1); }
 
-    /* 3D Section Containers */
     .section-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -192,20 +159,10 @@
       margin-bottom: 24px;
       box-shadow: var(--shadow-3d);
     }
-    .section-card h2 {
-      margin: 0 0 18px;
-      font-size: 23px;
-      letter-spacing: -0.2px;
-    }
-
-    /* 3D App Cards */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
+    .section-card h2 { margin: 0 0 18px; font-size: 23px; }
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .app-card {
-      background: linear-gradient(155deg, rgba(56, 189, 248, 0.1), rgba(15, 23, 42, 0.9));
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 22px;
@@ -213,19 +170,8 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      box-shadow: 0 14px 26px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    [data-theme="light"] .app-card {
-      background: linear-gradient(155deg, #ffffff, #e0f2fe);
-      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 #ffffff;
-    }
-    .app-card:hover {
-      transform: translateY(-8px) rotateX(2deg);
-      border-color: var(--primary);
-      box-shadow: 0 24px 38px -12px rgba(0, 0, 0, 0.65), var(--glow);
-    }
-    .app-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--text); }
+    .app-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
     .app-desc { margin: 0; color: var(--muted); font-size: 14px; }
     .app-footer {
       display: flex;
@@ -235,43 +181,27 @@
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
-    .downloads {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-    }
+    .downloads { font-size: 13px; font-weight: 800; color: var(--primary); }
     .store-btn {
       text-decoration: none;
       background: linear-gradient(135deg, #2563eb, #06b6d4);
-      color: #ffffff;
+      color: #fff;
       font-size: 13px;
       font-weight: 800;
       padding: 10px 16px;
       border-radius: 12px;
       white-space: nowrap;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      transition: transform 0.18s ease;
     }
-    .store-btn:hover { transform: scale(1.05); }
-
-    /* Info Grid */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .info-box {
-      background: rgba(56, 189, 248, 0.08);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       font-size: 14px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .info-box a { color: var(--primary); text-decoration: none; font-weight: 700; }
 
-    /* Privacy Policy Modal (Hidden until clicked) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -294,7 +224,6 @@
       max-height: 86vh;
       overflow-y: auto;
       padding: 26px;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
     }
     .modal-head {
       display: flex;
@@ -307,15 +236,14 @@
     }
     .modal-head h2 { margin: 0; font-size: 20px; }
     .close-btn {
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      color: #ffffff;
+      background: #2563eb;
+      color: #fff;
       border: none;
       border-radius: 10px;
       padding: 7px 14px;
       font-weight: 700;
       cursor: pointer;
     }
-
     footer {
       text-align: center;
       color: var(--muted);
@@ -328,11 +256,180 @@
   </style>
 </head>
 <body>
-
   <header>
     <nav class="nav">
       <a class="brand" href="#home">
-        <img src="assets/logo.png" alt="Ayman Digital Studio Logo" onerror="this.style.display='none'" />
+        <span class="logo-wrap">
+          <img id="siteLogo" src="assets/logo.png" alt="Ayman Digital Studio Logo" />
+          <span class="logo-fallback" id="logoFallback">ADS</span>
+        </span>
+        <span data-en="Ayman Digital Studio" data-bn="আয়মান ডিজিটাল স্টুডিও">Ayman Digital Studio</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#apps" data-en="Apps" data-bn="অ্যাপস">Apps</a>
+        <a class="nav-link" href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+        <button class="btn-pill btn-privacy" id="openPrivacy" type="button" data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</button>
+        <button class="btn-pill btn-lang" id="langToggle" type="button">বাংলা</button>
+        <button class="btn-pill" id="themeToggle" type="button">Light</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="banner-box">
+      <div class="banner-media">
+        <img id="siteBanner" src="assets/banner.png" alt="Ayman Digital Studio Banner" />
+        <div class="banner-placeholder" id="bannerFallback">
+          <strong data-en="Ayman Digital Studio" data-bn="আয়মান ডিজিটাল স্টুডিও">Ayman Digital Studio</strong>
+          <span data-en="Upload assets/banner.png to your GitHub repo to display your custom banner." data-bn="আপনার কাস্টম ব্যানার দেখাতে GitHub রিপোজিটরিতে assets/banner.png আপলোড করুন।">Upload assets/banner.png to your GitHub repo to display your custom banner.</span>
+        </div>
+      </div>
+      <div class="hero-bar">
+        <div>
+          <h1 data-en="Ayman Digital Studio" data-bn="আয়মান ডিজিটাল স্টুডিও">Ayman Digital Studio</h1>
+          <p data-en="Mobile VPN &amp; Digital Utility Publisher • Nabinagar, Brahmanbaria, Bangladesh" data-bn="মোবাইল ভিপিএন ও ডিজিটাল ইউটিলিটি পাবলিশার • নবীনগর, ব্রাহ্মণবাড়িয়া, বাংলাদেশ">Mobile VPN &amp; Digital Utility Publisher • Nabinagar, Brahmanbaria, Bangladesh</p>
+        </div>
+        <div class="social-row">
+          <a class="social-btn wa-btn" href="https://whatsapp.com/channel/0029VbC9NhvCHDypKdih5g3A" target="_blank" rel="noopener" data-en="WhatsApp Channel" data-bn="হোয়াটসঅ্যাপ চ্যানেল">WhatsApp Channel</a>
+          <a class="social-btn tg-btn" href="https://t.me/bbtunnelpro" target="_blank" rel="noopener" data-en="Telegram Channel" data-bn="টেলিগ্রাম চ্যানেল">Telegram Channel</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="apps">
+      <h2 data-en="Our Applications" data-bn="আমাদের অ্যাপস">Our Applications</h2>
+      <div class="apps-grid">
+        <div class="app-card">
+          <div>
+            <h3 class="app-title" data-en="BD Tunnel Plus" data-bn="বিডি টানেল প্লাস">BD Tunnel Plus</h3>
+            <p class="app-desc" data-en="High-performance Android tunneling app with multi-protocol support and ad-supported access." data-bn="মাল্টি-প্রোটোকল সাপোর্ট ও অ্যাড-সাপোর্টেড অ্যাক্সেসসহ দ্রুতগতির অ্যান্ড্রয়েড টানেলিং অ্যাপ।">High-performance Android tunneling app with multi-protocol support and ad-supported access.</p>
+          </div>
+          <div class="app-footer">
+            <span class="downloads" data-en="100K+ Downloads" data-bn="১০০K+ ডাউনলোড">100K+ Downloads</span>
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.rr.bdtunnelplus" target="_blank" rel="noopener" data-en="Get Link" data-bn="অ্যাপ ওপেন করুন">Get Link</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <h3 class="app-title" data-en="BD Tunnel Max" data-bn="বিডি টানেল ম্যাক্স">BD Tunnel Max</h3>
+            <p class="app-desc" data-en="Enhanced mobile connectivity edition built for flexible routing and reliable performance." data-bn="স্থিতিশীল রাউটিং ও নির্ভরযোগ্য পারফরম্যান্সের জন্য তৈরি উন্নত মোবাইল কানেক্টিভিটি অ্যাপ।">Enhanced mobile connectivity edition built for flexible routing and reliable performance.</p>
+          </div>
+          <div class="app-footer">
+            <span class="downloads" data-en="50K+ Downloads" data-bn="৫০K+ ডাউনলোড">50K+ Downloads</span>
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.rj.rajtunnelvpn" target="_blank" rel="noopener" data-en="Get Link" data-bn="অ্যাপ ওপেন করুন">Get Link</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <h3 class="app-title" data-en="BD Tunnel Lite" data-bn="বিডি টানেল লাইট">BD Tunnel Lite</h3>
+            <p class="app-desc" data-en="Lightweight Android edition designed for low resource usage and everyday stability." data-bn="কম রিসোর্স ব্যবহার ও দৈনন্দিন স্থিতিশীলতার জন্য তৈরি হালকা অ্যান্ড্রয়েড সংস্করণ।">Lightweight Android edition designed for low resource usage and everyday stability.</p>
+          </div>
+          <div class="app-footer">
+            <span class="downloads" data-en="10K+ Downloads" data-bn="১০K+ ডাউনলোড">10K+ Downloads</span>
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.bdteam.bdtunnellite" target="_blank" rel="noopener" data-en="Get Link" data-bn="অ্যাপ ওপেন করুন">Get Link</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="contact">
+      <h2 data-en="Publisher &amp; Contact Information" data-bn="পাবলিশার ও যোগাযোগের তথ্য">Publisher &amp; Contact Information</h2>
+      <div class="info-grid">
+        <div class="info-box"><strong data-en="Business Name" data-bn="প্রতিষ্ঠানের নাম">Business Name</strong><br /><span data-en="Ayman Digital Studio" data-bn="আয়মান ডিজিটাল স্টুডিও">Ayman Digital Studio</span></div>
+        <div class="info-box"><strong data-en="Proprietor" data-bn="মালিকের নাম">Proprietor</strong><br /><span data-en="Md Obadullah Rani" data-bn="মোঃ ওবায়দুল্লাহ রানি">Md Obadullah Rani</span></div>
+        <div class="info-box"><strong data-en="Location" data-bn="ঠিকানা">Location</strong><br /><span data-en="Nabinagar, Brahmanbaria, Bangladesh" data-bn="নবীনগর, ব্রাহ্মণবাড়িয়া, বাংলাদেশ">Nabinagar, Brahmanbaria, Bangladesh</span></div>
+        <div class="info-box"><strong data-en="Email" data-bn="ইমেইল">Email</strong><br /><a href="mailto:support@aymandigitalstudio.com">support@aymandigitalstudio.com</a></div>
+        <div class="info-box"><strong data-en="Phone" data-bn="ফোন">Phone</strong><br />+8801905729509</div>
+        <div class="info-box"><strong data-en="Website" data-bn="ওয়েবসাইট">Website</strong><br /><a href="https://bibariacompany.shop/">bibariacompany.shop</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="privacyModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+      <div class="modal-head">
+        <h2 id="privacyTitle" data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি (গোপনীয়তা নীতি)">Privacy Policy</h2>
+        <button class="close-btn" id="closePrivacy" type="button" data-en="Close" data-bn="বন্ধ করুন">Close</button>
+      </div>
+      <p><strong data-en="Effective Date:" data-bn="কার্যকর তারিখ:">Effective Date:</strong> <span data-en="December 20, 2026" data-bn="২০ ডিসেম্বর, ২০২৬">December 20, 2026</span></p>
+      <p data-en="This Privacy Policy explains how Ayman Digital Studio handles information across bibariacompany.shop and our mobile VPN applications." data-bn="এই গোপনীয়তা নীতিমালা ব্যাখ্যা করে যে আয়মান ডিজিটাল স্টুডিও (Ayman Digital Studio) bibariacompany.shop এবং আমাদের মোবাইল ভিপিএন অ্যাপগুলোতে ব্যবহারকারীর তথ্য কীভাবে পরিচালনা করে।">This Privacy Policy explains how Ayman Digital Studio handles information across bibariacompany.shop and our mobile VPN applications.</p>
+      <h3 data-en="1. VPN Service &amp; Network Data" data-bn="১. ভিপিএন সার্ভিস ও নেটওয়ার্ক ডেটা">1. VPN Service &amp; Network Data</h3>
+      <p data-en="Our VPN applications establish encrypted connections between the user's device and selected servers. We do not intentionally log, sell, or monitor browsing history, DNS queries, or personal messages for advertising profiles." data-bn="আমাদের ভিপিএন অ্যাপগুলো ব্যবহারকারীর ডিভাইস ও নির্বাচিত সার্ভারের মধ্যে একটি এনক্রিপ্টেড কানেকশন তৈরি করে। বিজ্ঞাপনের প্রোফাইল বানানোর জন্য আমরা ব্রাউজিং হিস্ট্রি, DNS কোয়েরি বা ব্যক্তিগত মেসেজ সংরক্ষণ করি না।">Our VPN applications establish encrypted connections between the user's device and selected servers. We do not intentionally log, sell, or monitor browsing history, DNS queries, or personal messages for advertising profiles.</p>
+      <h3 data-en="2. Advertising (Google AdMob &amp; Mediation)" data-bn="২. বিজ্ঞাপন (Google AdMob ও মিডিয়েশন)">2. Advertising (Google AdMob &amp; Mediation)</h3>
+      <p data-en="Our apps may display ads via Google AdMob and compatible ad mediation partners according to their privacy policies and user consent settings." data-bn="আমাদের অ্যাপে Google AdMob এবং এর সহযোগী বিজ্ঞাপন নেটওয়ার্কের বিজ্ঞাপন তাদের নিজস্ব নীতিমালা ও ব্যবহারকারীর সম্মতির ভিত্তিতে দেখানো হতে পারে।">Our apps may display ads via Google AdMob and compatible ad mediation partners according to their privacy policies and user consent settings.</p>
+      <h3 data-en="3. Contact" data-bn="৩. যোগাযোগ">3. Contact</h3>
+      <p data-en="For inquiries, email support@aymandigitalstudio.com or call +8801905729509." data-bn="যেকোনো প্রশ্ন বা সহায়তার জন্য support@aymandigitalstudio.com ইমেইলে অথবা +8801905729509 নম্বরে যোগাযোগ করুন।">For inquiries, email support@aymandigitalstudio.com or call +8801905729509.</p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 <span data-en="Ayman Digital Studio" data-bn="আয়মান ডিজিটাল স্টুডিও">Ayman Digital Studio</span> &bull;
+    <span data-en="Proprietor: Md Obadullah Rani" data-bn="মালিক: মোঃ ওবায়দুল্লাহ রানি">Proprietor: Md Obadullah Rani</span> &bull;
+    <a href="#privacy-open" id="footerPrivacy" data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</a>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeToggle");
+      const langBtn = document.getElementById("langToggle");
+      let isBn = false;
+
+      // Image fallback handling
+      const logoImg = document.getElementById("siteLogo");
+      const logoFallback = document.getElementById("logoFallback");
+      if (logoImg) {
+        logoImg.addEventListener("error", () => {
+          logoImg.style.display = "none";
+          if (logoFallback) logoFallback.style.display = "inline";
+        });
+      }
+
+      const bannerImg = document.getElementById("siteBanner");
+      const bannerFallback = document.getElementById("bannerFallback");
+      if (bannerImg) {
+        bannerImg.addEventListener("error", () => {
+          bannerImg.style.display = "none";
+          if (bannerFallback) bannerFallback.style.display = "block";
+        });
+      }
+
+      function updateThemeText() {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        themeBtn.textContent = isBn ? (isDark ? "লাইট" : "ডার্ক") : (isDark ? "Light" : "Dark");
+      }
+
+      function applyLanguage() {
+        document.querySelectorAll("[data-en][data-bn]").forEach((el) => {
+          el.innerHTML = isBn ? el.getAttribute("data-bn") : el.getAttribute("data-en");
+        });
+        langBtn.textContent = isBn ? "English" : "বাংলা";
+        root.setAttribute("lang", isBn ? "bn" : "en");
+        updateThemeText();
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        root.setAttribute("data-theme", isDark ? "light" : "dark");
+        updateThemeText();
+      });
+
+      langBtn.addEventListener("click", () => {
+        isBn = !isBn;
+        applyLanguage();
+      });
+
+      const modal = document.getElementById("privacyModal");
+      const openBtn = document.getElementById("openPrivacy");
+      const footerPrivacy = document.getElementById("footerPrivacy");
+      const closeBtn = document.getElementById("closePrivacy");
+
+      function openModal(e) {
+        if (e) e.preventDefault();
+        modal.classList.add("open");
+        modal.setAttribute("       <img src="assets/logo.png" alt="Ayman Digital Studio Logo" onerror="this.style.display='none'" />
         <span data-en="Ayman Digital Studio" data-bn="আয়মান ডিজিটাল স্টুডিও">Ayman Digital Studio</span>
       </a>
       <div class="nav-actions">
